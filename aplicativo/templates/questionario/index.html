@@ -1,18 +1,92 @@
-{%  load static %}
+{% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="{% static 'styles/style.css' %}">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Questionário | Glicare</title>
+
+  <!-- Cache-buster: aumente o v=2, v=3... quando mudar -->
+  <link rel="stylesheet" href="{% static 'styles/style.css' %}?v=1">
 </head>
+
 <body>
-    <h1>Testando o questionário</h1>
-    <h2>Testando o questionário</h2>
-    <h3>Testando o questionário</h3>
-    <h4>Testando o questionário</h4>
-    <h5>Testando o questionário</h5>
-    <h6>Testando o questionário</h6>
+  <div class="bg"></div>
+
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <!-- Troque o arquivo da logo aqui: static/assets/logo.png -->
+        <img class="brand__logo" src="{% static 'assets/logo.png' %}?v=1" alt="Glicare" />
+
+        <div class="brand__text">
+          <h1 class="brand__name">Glicare</h1>
+          <p class="brand__tag">Questionário de acompanhamento</p>
+        </div>
+      </div>
+
+      <div class="chip chip--info">
+        Público: <strong>15+</strong> | Menor: responsável
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="card__head">
+        <div>
+          <h2 class="card__title">Vamos começar 👇</h2>
+          <p class="card__sub">Responda com sinceridade. Isso ajuda a gerar gráficos e previsões.</p>
+        </div>
+
+        <div class="progressWrap" aria-label="Progresso do questionário">
+          <span class="progressText">Pergunta <strong>1</strong> de <strong>9</strong></span>
+          <div class="progress">
+            <div class="progress__bar" style="width: 11%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <form class="form" method="post" action="#">
+        {% csrf_token %}
+
+        <div class="question">
+          <label class="question__label" for="pergunta">
+            Você pratica exercícios?
+          </label>
+
+          <div class="options">
+            <label class="opt">
+              <input type="radio" name="resposta" value="sim" />
+              <span>Sim</span>
+            </label>
+
+            <label class="opt">
+              <input type="radio" name="resposta" value="nao" />
+              <span>Não</span>
+            </label>
+
+            <label class="opt">
+              <input type="radio" name="resposta" value="as_vezes" />
+              <span>Às vezes</span>
+            </label>
+          </div>
+
+          <p class="hint">Dica: atividade física regular melhora o controle glicêmico.</p>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn--ghost" type="button">Voltar</button>
+
+          <div class="actions__right">
+            <button class="btn btn--secondary" type="button">Pular</button>
+            <button class="btn btn--primary" type="submit">Próxima</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <small>Glicare • Saúde com dados • v0.1</small>
+    </footer>
+  </main>
 </body>
 </html>
